@@ -1,0 +1,16 @@
+# Dependency yang sangat berat (wajib ignore)
+node_modules/
+
+# File dokumentasi & contoh dari AdminLTE (biar enteng)
+AdminLTE-4*/dist/pages/
+AdminLTE-4*/docs/
+
+# File sampah sistem operasi
+.DS_Store
+Thumbs.db
+
+# File log atau temporary
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env

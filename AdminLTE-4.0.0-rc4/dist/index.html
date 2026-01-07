@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VROOM - Dashboard Rental Mobil</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ecf0f5;
+            color: #333;
+        }
+        
+        .header {
+            background: #3c8dbc;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .header-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .notification-badge {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #dd4b39;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 11px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        
+        .breadcrumb {
+            background: white;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 3px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 3px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+        
+        .stat-card.blue::before { background: #3c8dbc; }
+        .stat-card.yellow::before { background: #f39c12; }
+        .stat-card.green::before { background: #00a65a; }
+        .stat-card.red::before { background: #dd4b39; }
+        
+        .stat-info h3 {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-info p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .stat-icon {
+            font-size: 60px;
+            opacity: 0.2;
+        }
+        
+        .stat-card.blue .stat-icon { color: #3c8dbc; }
+        .stat-card.yellow .stat-icon { color: #f39c12; }
+        .stat-card.green .stat-icon { color: #00a65a; }
+        .stat-card.red .stat-icon { color: #dd4b39; }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 3px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .card-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #f4f4f4;
+            font-weight: bold;
+            color: #444;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .chart-placeholder {
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            border-radius: 3px;
+        }
+        
+        .chat-message {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            align-items: flex-start;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #3c8dbc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .message-content {
+            flex: 1;
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .message-name {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .message-time {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .message-text {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .message-right {
+            flex-direction: row-reverse;
+        }
+        
+        .message-right .message-text {
+            background: #3c8dbc;
+            color: white;
+        }
+        
+        .bookings-list {
+            list-style: none;
+        }
+        
+        .booking-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #f4f4f4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .booking-item:last-child {
+            border-bottom: none;
+        }
+        
+        .booking-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .car-icon {
+            width: 50px;
+            height: 50px;
+            background: #3c8dbc;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .booking-details h4 {
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+        
+        .booking-details p {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .booking-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-completed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .user-menu {
+            position: relative;
+        }
+        
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            min-width: 200px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-radius: 5px;
+            margin-top: 10px;
+            z-index: 1000;
+        }
+        
+        .user-dropdown.active {
+            display: block;
+        }
+        
+        .dropdown-item {
+            padding: 12px 20px;
+            color: #333;
+            cursor: pointer;
+            border-bottom: 1px solid #f4f4f4;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+        
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+        
+        .dropdown-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 9998;
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal {
+            background: white;
+            border-radius: 8px;
+            padding: 0;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s;
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .modal-header i {
+            font-size: 24px;
+            color: #f39c12;
+        }
+        
+        .modal-header h3 {
+            font-size: 18px;
+            margin: 0;
+        }
+        
+        .modal-body {
+            padding: 20px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .modal-footer {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-cancel:hover {
+            background: #5a6268;
+        }
+        
+        .btn-logout {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-logout:hover {
+            background: #c82333;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @media (max-width: 968px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-car"></i> VROOM RENTAL
+        </div>
+        <div class="header-right">
+            <div class="notification-badge">
+                <i class="fas fa-bell"></i>
+                <span class="badge">8</span>
+            </div>
+            <div class="notification-badge">
+                <i class="fas fa-envelope"></i>
+                <span class="badge">5</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; cursor: pointer;" class="user-menu" onclick="toggleUserMenu()">
+                <span>Jon dif</span>
+                <i class="fas fa-user-circle" style="font-size: 24px;"></i>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="dropdown-item">
+                        <i class="fas fa-user"></i>
+                        <span>Profil Saya</span>
+                    </div>
+                    <div class="dropdown-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Pengaturan</span>
+                    </div>
+                    <div class="dropdown-item" onclick="showLogoutModal(event)">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Keluar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="breadcrumb">
+            <i class="fas fa-home"></i> Dashboard / Rental Mobil
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card blue">
+                <div class="stat-info">
+                    <h3>24</h3>
+                    <p>Mobil Tersewa Hari Ini</p>
+                </div>
+                <div class="stat-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+            </div>
+            
+            <div class="stat-card yellow">
+                <div class="stat-info">
+                    <h3>Rp 45,2 Jt</h3>
+                    <p>Pendapatan Bulan Ini</p>
+                </div>
+                <div class="stat-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+            </div>
+            
+            <div class="stat-card green">
+                <div class="stat-info">
+                    <h3>87%</h3>
+                    <p>Tingkat Okupansi</p>
+                </div>
+                <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+            </div>
+            
+            <div class="stat-card red">
+                <div class="stat-info">
+                    <h3>12</h3>
+                    <p>Booking Menunggu</p>
+                </div>
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-grid">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar"></i> Grafik Pendapatan Rental
+                </div>
+                <div class="card-body">
+                    <div class="chart-placeholder">
+                        <div style="text-align: center;">
+                            <i class="fas fa-chart-area" style="font-size: 48px; margin-bottom: 10px;"></i>
+                            <div>Grafik Pendapatan Harian & Bulanan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-comments"></i> Chat Customer Service
+                </div>
+                <div class="card-body">
+                    <div class="chat-message">
+                        <div class="avatar">AS</div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-name">Andi Setiawan</span>
+                                <span class="message-time">09:15</span>
+                            </div>
+                            <div class="message-text">
+                                Halo, saya mau sewa Avanza untuk minggu depan. Masih tersedia?
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-message message-right">
+                        <div class="avatar">A</div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-time">09:17</span>
+                                <span class="message-name">Admin</span>
+                            </div>
+                            <div class="message-text">
+                                Hai! Masih tersedia untuk minggu depan. Durasi sewanya berapa hari?
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-message">
+                        <div class="avatar">AS</div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-name">Andi Setiawan</span>
+                                <span class="message-time">09:20</span>
+                            </div>
+                            <div class="message-text">
+                                3 hari saja. Dari Jumat sampai Minggu. Berapa total biayanya?
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-message message-right">
+                        <div class="avatar">A</div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-time">09:22</span>
+                                <span class="message-name">Admin</span>
+                            </div>
+                            <div class="message-text">
+                                Total Rp 900.000 sudah termasuk driver. Kalau lepas kunci Rp 750.000. Mau yang mana?
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-calendar-check"></i> Booking Aktif & Terbaru
+            </div>
+            <div class="card-body">
+                <ul class="bookings-list">
+                    <li class="booking-item">
+                        <div class="booking-info">
+                            <div class="car-icon">
+                                <i class="fas fa-car-side"></i>
+                            </div>
+                            <div class="booking-details">
+                                <h4>Toyota Avanza 2023 - Rudi Hartono</h4>
+                                <p>3 hari • Rp 900.000 • 5 Jan - 8 Jan 2026</p>
+                            </div>
+                        </div>
+                        <span class="booking-status status-active">Sedang Disewa</span>
+                    </li>
+                    
+                    <li class="booking-item">
+                        <div class="booking-info">
+                            <div class="car-icon">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <div class="booking-details">
+                                <h4>Honda Jazz 2022 - Siti Nurhaliza</h4>
+                                <p>2 hari • Rp 600.000 • 7 Jan - 9 Jan 2026</p>
+                            </div>
+                        </div>
+                        <span class="booking-status status-pending">Menunggu Konfirmasi</span>
+                    </li>
+                    
+                    <li class="booking-item">
+                        <div class="booking-info">
+                            <div class="car-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="booking-details">
+                                <h4>Mitsubishi Xpander 2023 - Dedi Firmansyah</h4>
+                                <p>5 hari • Rp 1.500.000 • 1 Jan - 6 Jan 2026</p>
+                            </div>
+                        </div>
+                        <span class="booking-status status-completed">Selesai</span>
+                    </li>
+                    
+                    <li class="booking-item">
+                        <div class="booking-info">
+                            <div class="car-icon">
+                                <i class="fas fa-car-side"></i>
+                            </div>
+                            <div class="booking-details">
+                                <h4>Daihatsu Terios 2021 - Ahmad Yani</h4>
+                                <p>4 hari • Rp 1.200.000 • 6 Jan - 10 Jan 2026</p>
+                            </div>
+                        </div>
+                        <span class="booking-status status-active">Sedang Disewa</span>
+                    </li>
+                    
+                    <li class="booking-item">
+                        <div class="booking-info">
+                            <div class="car-icon">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <div class="booking-details">
+                                <h4>Suzuki Ertiga 2022 - Lisa Permata</h4>
+                                <p>7 hari • Rp 2.100.000 • 10 Jan - 17 Jan 2026</p>
+                            </div>
+                        </div>
+                        <span class="booking-status status-pending">Menunggu Pembayaran</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Copyright © 2025 VROOM Rental. Semua hak dilindungi.
+    </div>
+    
+    <!-- Modal Logout -->
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal">
+            <div class="modal-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Konfirmasi Keluar</h3>
+            </div>
+            <div class="modal-body">
+                Apakah Anda yakin ingin keluar dari aplikasi? Anda harus login kembali untuk mengakses dashboard.
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel" onclick="closeLogoutModal()">Batal</button>
+                <button class="btn btn-logout" onclick="confirmLogout()">Ya, Keluar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function toggleUserMenu() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('active');
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const userMenu = document.querySelector('.user-menu');
+            const dropdown = document.getElementById('userDropdown');
+            
+            if (!userMenu.contains(event.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+        
+        function showLogoutModal(event) {
+            event.stopPropagation();
+            document.getElementById('logoutModal').classList.add('active');
+            document.getElementById('userDropdown').classList.remove('active');
+        }
+        
+        function closeLogoutModal() {
+            document.getElementById('logoutModal').classList.remove('active');
+        }
+        
+     function confirmLogout() {
+         
+            window.location.href = '../../landing_page.html'; 
+
+        }
+        
+        // Close modal when clicking overlay
+        document.getElementById('logoutModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeLogoutModal();
+            }
+        });
+    </script>
+</body>
+</html>

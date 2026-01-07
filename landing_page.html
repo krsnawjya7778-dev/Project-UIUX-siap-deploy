@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Sewa Mobil - VROOM</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0"
+        rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1e3a8a", // Biru Gelap
+                        accent: "#fbbf24", // Kuning/Amber
+                        "background-light": "#f9fafb",
+                        "background-dark": "#111827",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1f2937",
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        sans: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        xl: "1rem",
+                        '2xl': "1.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .clip-hero {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-100 font-sans transition-colors duration-300">
+
+    <nav class="absolute top-0 w-full z-20 px-6 py-4 flex justify-between items-center">
+        <div class="text-2xl font-display font-bold text-primary dark:text-accent italic tracking-widest">
+            VROOM
+        </div>
+
+        <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-700 dark:text-gray-300 items-center">
+            <a class="hover:text-primary dark:hover:text-accent transition" href="#beranda">Beranda</a>
+            <a class="hover:text-primary dark:hover:text-accent transition" href="#mobil">Koleksi Mobil</a>
+            <a class="hover:text-primary dark:hover:text-accent transition" href="#layanan">Layanan</a>
+            <a class="hover:text-primary dark:hover:text-accent transition" href="#kontak">Kontak</a>
+        </div>
+
+        <div class="hidden md:flex items-center gap-4">
+            <a href="login.html"
+                class="text-sm font-medium bg-primary hover:bg-blue-800 text-white px-5 py-2 rounded-full shadow-md transition transform hover:-translate-y-0.5 flex items-center justify-center">
+                Masuk
+            </a>
+            <a href="register.html"
+                class="text-sm font-medium bg-primary hover:bg-blue-800 text-white px-5 py-2 rounded-full shadow-md transition transform hover:-translate-y-0.5">
+                Daftar
+            </a>
+        </div>
+
+        <div class="md:hidden flex items-center">
+
+        </div>
+    </nav>
+
+    <header id="beranda"
+        class="relative w-full min-h-[85vh] overflow-hidden bg-white dark:bg-gray-900 flex items-center pt-20 lg:pt-0">
+        <div
+            class="absolute top-0 right-0 w-2/3 h-full bg-gradient-to-l from-gray-100 to-transparent dark:from-gray-800 -skew-x-12 translate-x-1/4 z-0">
+        </div>
+        <div
+            class="absolute top-0 right-0 w-1/3 h-64 bg-accent -skew-x-12 translate-x-12 -translate-y-12 z-0 opacity-90">
+        </div>
+        <div class="absolute top-0 right-20 w-32 h-full bg-primary -skew-x-12 opacity-10 z-0"></div>
+
+        <div class="container mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="order-2 lg:order-1 space-y-6">
+                <h2 class="text-accent font-bold tracking-wider uppercase text-sm">Mobil Mewah</h2>
+                <h1 class="text-5xl lg:text-7xl font-display font-bold text-gray-900 dark:text-white leading-tight">
+                    Lebih Aman, Cepat, <br /> Dan <span class="text-primary dark:text-blue-400">Nyaman</span>
+                </h1>
+                <p class="text-gray-600 dark:text-gray-300 text-lg max-w-md">
+                    Rasakan pengalaman berkendara paling bergengsi dalam hidup Anda. Performa dan gaya tak tertandingi
+                    siap menemani perjalanan Anda.
+                </p>
+                <button
+                    class="bg-primary hover:bg-blue-800 text-white px-8 py-3 rounded-full font-medium shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                    <a href="#mobil">Sewa Sekarang</a>
+                </button>
+            </div>
+            <div class="order-1 lg:order-2 relative">
+                <span
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[120px] lg:text-[200px] font-bold text-gray-100 dark:text-gray-800 -z-10 select-none opacity-50 italic font-display">
+                    VROOM
+                </span>
+                <img alt="Blue Luxury SUV"
+                    class="w-full h-auto mt-24 lg:mt-32 object-contain drop-shadow-2xl transform hover:scale-105 transition duration-500"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVGiKbmTttHjo7xRLTRCPglfv_S5QJgGdMpa7oIxlqCsabUOVFl5TUEw-MkXCXMIC9rOVv-fqgy9AaSTJ4JzU6Gdi7nqyPv7GH6Ajs48JhRB7R4-SOJwmsqnYUlj41LqId30gSGTfoqDkJEFuA1vEBjcknDKtKUD9_iYU8pv_NhVjy625ghO4jdBK66o95Hnvaujq-eyjAIVVKoSYMg17GM2dcI5nk5fTe0TPhUZsHeaaYnJUD4dnLgOs4TpH8q5zv6OkdwRLM-9s" />
+            </div>
+        </div>
+    </header>
+    <!-- pesan--form -->
+    
+
+    <section id="layanan" class="py-20 lg:py-28 overflow-hidden">
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-accent/20 dark:bg-accent/10 rounded-full blur-3xl -z-10">
+                </div>
+                <div
+                    class="absolute -top-10 -left-10 w-64 h-64 bg-gray-100 dark:bg-gray-800 rounded-full -z-10 mix-blend-multiply dark:mix-blend-overlay">
+                </div>
+                <img alt="White Convertible Car"
+                    class="relative z-10 w-full transform -rotate-6 hover:rotate-0 transition duration-700 ease-out drop-shadow-2xl"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb9XibAZ3UwF87QYKcsEZrg8u8bx7dmeBym8lzxHqWwGmSoCWe8IS6M9YiuIeYwrLFV0AoOW8jtmM3LEJmQuQj-7ZSHsDx9sItemtTK8-YpLvJAI2tWzzow-tiqT2_jt6HAKWR7epzuGtX2aacxCryhZovnKx4EGq7SVD4ZRv3HPI8Yz46tcM-L-_m23hLcLLqO7lIrkSmAheiny9JUrKV1FVf-11mwJwxydm_9LKc2KCPm6EX0uiqS1pwaVRBMssmgGpDIj2AEAM" />
+            </div>
+            <div class="space-y-10">
+                <div class="space-y-2">
+                    <h4 class="text-primary dark:text-accent font-bold uppercase tracking-widest text-sm">Layanan</h4>
+                    <h2 class="text-4xl font-display font-bold text-gray-900 dark:text-white">Layanan Kami</h2>
+                </div>
+                <div class="space-y-8">
+                    <div class="flex gap-4 group">
+                        <div class="flex-shrink-0">
+                            <div
+                                class="w-12 h-12 bg-accent rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                                <span class="material-symbols-outlined text-white">directions_car</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Penyewaan Mobil</h3>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+                                Kami menyediakan layanan penyewaan mobil terbaik untuk pelanggan kami dengan harga yang
+                                kompetitif. Pilih dari berbagai armada kami.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 group">
+                        <div class="flex-shrink-0">
+                            <div
+                                class="w-12 h-12 bg-accent rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                                <span class="material-symbols-outlined text-white">sell</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Penjualan Mobil</h3>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+                                Kami menjual mobil mewah pilihan untuk memastikan kualitas dan performa terbaik bagi
+                                klien berharga kami.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 group">
+                        <div class="flex-shrink-0">
+                            <div
+                                class="w-12 h-12 bg-accent rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                                <span class="material-symbols-outlined text-white">diamond</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Mobil Pengantin</h3>
+                            <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">
+                                Jadikan hari istimewa Anda semakin tak terlupakan dengan layanan penyewaan mobil
+                                pengantin premium kami.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mobil" class="py-16 bg-gray-50 dark:bg-gray-800/50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 dark:text-white">Kami Memiliki
+                    Semua yang Anda Butuhkan</h2>
+                <p class="text-gray-500 dark:text-gray-400 mt-3">Pilih mobil terbaik yang sesuai dengan gaya hidup Anda
+                </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div
+                    class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-lg hover:shadow-2xl transition overflow-hidden group border border-gray-100 dark:border-gray-700">
+                    <div class="p-4 bg-gray-100 dark:bg-gray-700/30 flex items-center justify-center h-48 relative">
+                        <h3 class="absolute top-4 left-4 text-lg font-bold font-display text-gray-800 dark:text-white">
+                            Dodge Charger</h3>
+                        <img alt="Dodge Charger"
+                            class=" ml-3 mt-7 w-32 h-32 object-contain group-hover:scale-110 transition duration-300"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDq_jzbXpqSSA7xKht6wRLA4huRiLuEBk73pW1pAkJwB-qU2Ate5VHd15HaegxihK8hMPIPqZaZkYM4afimDHn88kKAzLKEwaF-7VEF5S5_exblVGMgkaim967gSy9ZoXR6qsfHwbE4skOfGUwhOJSGOXKZVT6cIcci47KRVaKJb3UrAY0VXq6PyL2_oH7noqWBPyRW20OIAM33aC3YAdAk_2A3ySPEnIQvqTdq4xum_bT9gh-sLOIV1GKyKBLq7fu9kb7WzPSsPDo" />
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-center text-xs text-gray-500 dark:text-gray-400 mb-4">
+                            <span class="flex items-center gap-1"><i class="fas fa-tachometer-alt text-accent"></i>
+                                3.4s</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-cogs text-accent"></i> Auto</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-chair text-accent"></i> 4</span>
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <p class="text-xs text-gray-400">Tarif Harian</p>
+                                <p class="text-lg font-bold text-primary dark:text-blue-400">Rp 2.100.000</p>
+                            </div>
+                            <button 
+    onclick="sewaSekarang('Dodge Charger', 2100000)" 
+    class="bg-primary hover:bg-blue-800 text-white text-xs px-4 py-2 rounded-md transition cursor-pointer">
+    Sewa
+</button>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-lg hover:shadow-2xl transition overflow-hidden group border border-gray-100 dark:border-gray-700">
+                    <div class="p-4 bg-gray-100 dark:bg-gray-700/30 flex items-center justify-center h-48 relative">
+                        <h3 class="absolute top-4 left-4 text-lg font-bold font-display text-gray-800 dark:text-white">
+                            Audi RS7</h3>
+                        <img alt="Audi RS7"
+                            class="ml-3 mt-7 w-32 h-32 object-contain group-hover:scale-110 transition duration-300"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3_GGOiGGEisGxsrCDw-R4WCXrjWPxYHSEa0PRGal2XKM-k4Z89LyA9RVtYjP5Odfy1T6XUIjJf3KzV8nj75_utso8gn5tKgKMc1TqKGACNd508pf2Pa8IlVZ02yMyjUReIOx8npdPJOBdYyy4ZPxU41aHDbQkuHIGKEQI1e-AY2ZFjEc9MW0rnboEjb9lgVDHWBbuq8qdGummbGxl4hx9HlROXx1LS0CiUkcLFoajr9N4b6PM-ATOpeoD1ni8ZIlQRGi6vvzLpyY" />
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-center text-xs text-gray-500 dark:text-gray-400 mb-4">
+                            <span class="flex items-center gap-1"><i class="fas fa-tachometer-alt text-accent"></i>
+                                3.2s</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-cogs text-accent"></i> Auto</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-chair text-accent"></i> 4</span>
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <p class="text-xs text-gray-400">Tarif Harian</p>
+                                <p class="text-lg font-bold text-primary dark:text-blue-400">Rp 3.150.000</p>
+                            </div>
+                            <button 
+    onclick="sewaSekarang('Audi RS7', 3150000)" 
+    class="bg-primary hover:bg-blue-800 text-white text-xs px-4 py-2 rounded-md transition cursor-pointer">
+    Sewa
+</button>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-lg hover:shadow-2xl transition overflow-hidden group border border-gray-100 dark:border-gray-700">
+                    <div class="p-4 bg-gray-100 dark:bg-gray-700/30 flex items-center justify-center h-48 relative">
+                        <h3 class="absolute top-4 left-4 text-lg font-bold font-display text-gray-800 dark:text-white">
+                            Audi R8</h3>
+                        <img alt="Audi R8"
+                            class="ml-3 mt-7 w-32 h-32 object-contain group-hover:scale-110 transition duration-300"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnnzy4uUMqhTpSI03S93OUYjX_9FCEFocyVwP6BhZ1R7g_GR1PD1wDT8poEcg25XfQy1v90qAlwGWUrV5zQgaPYjVAkMaASo2mUal-_4RD7SGVx7VWoA3BgzfBv5uEop0SoBTKyYJVtqClY310vEaWsnL_H7gNzyywk3WTBEJ6MlHeVQ5Uj8bkV8YC9wmsFUJIgNl5k9FbHRloGqzPiY_mekE_qdv1cbtW-f7tku0wUMavD82wwZAkTsVrGRqedlFIcFPj8Ur4-xI" />
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-center text-xs text-gray-500 dark:text-gray-400 mb-4">
+                            <span class="flex items-center gap-1"><i class="fas fa-tachometer-alt text-accent"></i>
+                                2.9s</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-cogs text-accent"></i> Auto</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-chair text-accent"></i> 2</span>
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <p class="text-xs text-gray-400">Tarif Harian</p>
+                                <p class="text-lg font-bold text-primary dark:text-blue-400">Rp 5.250.000</p>
+                            </div>
+                            <button 
+    onclick="sewaSekarang('Audi R8', 5250000)" 
+    class="bg-primary hover:bg-blue-800 text-white text-xs px-4 py-2 rounded-md transition cursor-pointer">
+    Sewa
+</button>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-lg hover:shadow-2xl transition overflow-hidden group border border-gray-100 dark:border-gray-700">
+                    <div class="p-4 bg-gray-100 dark:bg-gray-700/30 flex items-center justify-center h-48 relative">
+                        <h3 class="absolute top-4 left-4 text-lg font-bold font-display text-gray-800 dark:text-white">
+                            Range Rover</h3>
+                        <img alt="Range Rover"
+                            class="ml-3 mt-7 w-32 h-32 object-contain group-hover:scale-110 transition duration-300"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiqBAAb6go_G1Tb77Ixy3l7mD7muID8e8X0bjUzeaDFjnnHJhz-GBOzg4bv9g-k55-zpb2-HIKyRnaWLfdkVBKTAkxDqDxfSsDgSeIuVuAaE9vLzn8Gmh-KfiB96AKfa7E5NE-YKYQnFt4kplad7glPHd-GQTCgGo4a4CVyvq-8DaTTKkVshYLybvQjXs4dXPKCM6GBXgbSXz2tsJuRSI8VQo1jTsfwoyX928LrvLIzJdny2AC9dTI1h4ZWFSJVVtrSkt2IsYBZdY" />
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-center text-xs text-gray-500 dark:text-gray-400 mb-4">
+                            <span class="flex items-center gap-1"><i class="fas fa-tachometer-alt text-accent"></i>
+                                4.5s</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-cogs text-accent"></i> Auto</span>
+                            <span class="flex items-center gap-1"><i class="fas fa-chair text-accent"></i> 5</span>
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <p class="text-xs text-gray-400">Tarif Harian</p>
+                                <p class="text-lg font-bold text-primary dark:text-blue-400">Rp 2.700.000</p>
+                            </div>
+                            <button 
+    onclick="sewaSekarang('Range Rover', 2700000)" 
+    class="bg-primary hover:bg-blue-800 text-white text-xs px-4 py-2 rounded-md transition cursor-pointer">
+    Sewa
+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-display font-bold text-gray-900 dark:text-white mb-8">Merek Mewah Kami</h2>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button
+                    class="flex items-center gap-2 px-6 py-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-primary hover:text-white dark:hover:bg-primary transition text-gray-600 dark:text-gray-300 font-medium">
+                    <i class="fab fa-audi text-xl"></i> Audi
+                </button>
+                <button
+                    class="flex items-center gap-2 px-6 py-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-primary hover:text-white dark:hover:bg-primary transition text-gray-600 dark:text-gray-300 font-medium">
+                    <i class="fas fa-car text-xl"></i> Aston Martin
+                </button>
+                <button
+                    class="flex items-center gap-2 px-6 py-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-primary hover:text-white dark:hover:bg-primary transition text-gray-600 dark:text-gray-300 font-medium">
+                    <i class="fas fa-star text-xl"></i> Mercedes
+                </button>
+                <button
+                    class="flex items-center gap-2 px-6 py-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-primary hover:text-white dark:hover:bg-primary transition text-gray-600 dark:text-gray-300 font-medium">
+                    <i class="fas fa-horse text-xl"></i> Ferrari
+                </button>
+                <button
+                    class="flex items-center gap-2 px-6 py-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-primary hover:text-white dark:hover:bg-primary transition text-gray-600 dark:text-gray-300 font-medium">
+                    <i class="fas fa-bolt text-xl"></i> Tesla
+                </button>
+                <button class="text-primary dark:text-accent font-semibold ml-4 hover:underline"><a href="#">Lihat Toko</a></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white dark:bg-background-dark">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl lg:text-4xl font-display font-bold text-gray-900 dark:text-white">Rasakan pengalaman
+                    terbaik dengan mobil mewah kami</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-12 text-center">
+                <div class="flex flex-col items-center">
+                    <div class="relative mb-6">
+                        <div
+                            class="absolute inset-0 bg-gray-100 dark:bg-gray-700 rounded-full scale-125 transform rotate-12">
+                        </div>
+                        <div
+                            class="relative w-16 h-16 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-md">
+                            <span class="material-symbols-outlined text-primary text-3xl">calendar_month</span>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Pesan dengan Fleksibilitas</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Pesan sewa dengan mudah, tanpa biaya perubahan.
+                    </p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="relative mb-6">
+                        <div class="absolute inset-0 bg-accent rounded-full scale-125 transform -rotate-6 opacity-40">
+                        </div>
+                        <div
+                            class="relative w-16 h-16 bg-accent rounded-full flex items-center justify-center shadow-md">
+                            <span class="material-symbols-outlined text-white text-3xl">verified</span>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Terpercaya dan Gratis</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Kami sepenuhnya bebas digunakan - tanpa biaya
+                        tersembunyi.</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="relative mb-6">
+                        <div class="absolute inset-0 bg-accent rounded-full scale-125 transform rotate-45 opacity-40">
+                        </div>
+                        <div
+                            class="relative w-16 h-16 bg-accent rounded-full flex items-center justify-center shadow-md">
+                            <span class="material-symbols-outlined text-white text-3xl">support_agent</span>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Ahli Perjalanan</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Dengan pengalaman 10 tahun, kami siap membantu
+                        menemukan mobil impian Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative h-96 w-full mt-10">
+        <div class="absolute inset-0">
+            <img alt="Driver Interior" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLH6SkZvpEENdHmqYCOQW7DNYWx2jisX27aZOG4keYNDMUe5rbbojyxMDGR8cS9hmyv8pjH-4OV8BLBwZJXIsXRuD1cMPcfZAM4whIdsagghYE8jGagwhbAV4PlzEEHlZl57gZjOGUUjoLUcejsxE4lHV-Tk5uFWDGvi_jMhw-Vy6W36YisT0e1_8K80uUHow1lMWX8UN-waxUbW88kx8FbNW8SmfOC0yo-SyUBFXbjl1E1mnDOub62OTSKUvmWW814hkmtzGyHJA" />
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent"></div>
+        </div>
+        
+    </section>
+
+
+    <footer id="kontak" class="bg-[#0b1120] text-gray-300 py-16">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+            <div class="space-y-4">
+                <div class="text-2xl font-display font-bold text-white italic tracking-widest">VROOM</div>
+                <p class="text-sm text-gray-400">
+                    Rasakan sensasi jalan raya dengan pilihan kendaraan mewah premium kami.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">Reservasi</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a class="hover:text-accent transition" href="#">Sewa Mobil</a></li>
+                    <li><a class="hover:text-accent transition" href="#">Ubah Atau Batalkan</a></li>
+                    <li><a class="hover:text-accent transition" href="#">Dapatkan Resi</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">Layanan Pelanggan</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a class="hover:text-accent transition" href="#">Bantuan / FAQ</a></li>
+                    <li><a class="hover:text-accent transition" href="#">Pers</a></li>
+                    <li><a class="hover:text-accent transition" href="#">Blog</a></li>
+                    <li><a class="hover:text-accent transition" href="#">Hubungi Kami</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">Perusahaan</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a class="hover:text-accent transition" href="#">Tentang Kami</a></li>
+                    <li><a class="hover:text-accent transition" href="#">Karir</a></li>
+                    <li><a class="hover:text-accent transition" href="#">Lapor Kepatuhan</a></li>
+                </ul>
+                <div class="flex gap-4 mt-6">
+                    <a class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-white transition"
+                        href="#"><i class="fab fa-twitter"></i></a>
+                    <a class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-white transition"
+                        href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-white transition"
+                        href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+    function sewaSekarang(namaMobil, hargaPerHari) {
+        // Ini perintah untuk pindah halaman sambil bawa data
+        window.location.href = `sewa.html?mobil=${encodeURIComponent(namaMobil)}&harga=${hargaPerHari}`;
+    }
+</script>
+</body> </html>
+
+</body>
+
+</html>
